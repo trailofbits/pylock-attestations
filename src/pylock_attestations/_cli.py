@@ -11,12 +11,13 @@ from typing import Any, NoReturn
 
 import tomli_w
 import urllib3
-from packaging.utils import Version, parse_sdist_filename, parse_wheel_filename
+from packaging import pylock
+from packaging.utils import parse_sdist_filename, parse_wheel_filename
+from packaging.version import Version
 from pydantic import ValidationError
 from pypi_attestations import Distribution, Provenance
 
 from pylock_attestations import __version__
-from pylock_attestations._vendor.packaging import pylock
 
 logging.basicConfig(format="%(message)s", datefmt="[%X]", handlers=[logging.StreamHandler()])
 _logger = logging.getLogger(__name__)
