@@ -9,8 +9,8 @@ from http import HTTPStatus
 from pathlib import Path
 from typing import Any, NoReturn
 
-import requests
 import tomli_w
+import urllib3
 from packaging.utils import Version, parse_sdist_filename, parse_wheel_filename
 from pydantic import ValidationError
 from pypi_attestations import Distribution, Provenance
@@ -31,19 +31,19 @@ def _die(message: str) -> NoReturn:
 
 def _download_provenance(name: str, version: Version, filename: str) -> Provenance | None:
     provenance_url = f"https://pypi.org/integrity/{name}/{version}/{filename}/provenance"
-    response = requests.get(provenance_url, timeout=5)
+    response = urllib3.request("GET", provenance_url, timeout=5.0)
 
-    if response.status_code != HTTPStatus.OK.value:
-        if response.status_code != HTTPStatus.NOT_FOUND.value:
+    if response.status != HTTPStatus.OK:
+        if response.status != HTTPStatus.NOT_FOUND:
             _logger.warning(
                 "Unexpected error while downloading provenance file from PyPI, Integrity API "
                 "returned status code: %s",
-                {response.status_code},
+                response.status,
             )
         return None
 
     try:
-        return Provenance.model_validate_json(response.text)
+        return Provenance.model_validate_json(response.data)
     except ValidationError:
         _logger.warning(
             "Unexpected error while validating provenance downloaded from %s", provenance_url
