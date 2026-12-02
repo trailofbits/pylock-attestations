@@ -54,23 +54,19 @@ def _download_provenance(name: str, version: Version, filename: str) -> Provenan
 
 def _get_attestation_identities(package: pylock.Package) -> Sequence[Mapping[str, Any]] | None:
     """Use PyPI's integrity API to get a package's attestation identities."""
-    filename, name, version, digest = None, None, None, None
-
     if package.sdist is not None and package.sdist.url is not None:
-        url = package.sdist.url
-        filename = url.split("/")[-1]
+        artifact = package.sdist
+        filename = artifact.filename
         name, version = parse_sdist_filename(filename)
-        digest = package.sdist.hashes.get("sha256", None)
-    elif package.wheels is not None:
-        wheel_tuples = [(w.url, w.hashes) for w in package.wheels if w.url is not None]
-        if wheel_tuples:
-            url, digests = wheel_tuples[0]
-            filename = url.split("/")[-1]
-            name, version, _, _ = parse_wheel_filename(filename)
-            digest = digests.get("sha256", None)
+    else:
+        wheel = next((w for w in package.wheels or () if w.url is not None), None)
+        if wheel is None:
+            return None
+        artifact = wheel
+        filename = artifact.filename
+        name, version, _, _ = parse_wheel_filename(filename)
 
-    if name is None or version is None or filename is None:
-        return None
+    digest = artifact.hashes.get("sha256")
 
     provenance = _download_provenance(name=name, version=version, filename=filename)
     if provenance is None:
