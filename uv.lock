@@ -957,6 +957,7 @@ wheels = [
 name = "pylock-attestations"
 source = { virtual = "." }
 dependencies = [
+    { name = "packaging" },
     { name = "pypi-attestations" },
     { name = "tomli-w" },
     { name = "urllib3" },
@@ -995,6 +996,7 @@ requires-dist = [
     { name = "build", marker = "extra == 'dev'" },
     { name = "coverage", extras = ["toml"], marker = "extra == 'test'" },
     { name = "interrogate", marker = "extra == 'lint'" },
+    { name = "packaging", specifier = ">=26.0" },
     { name = "pdoc", marker = "extra == 'doc'" },
     { name = "pretend", marker = "extra == 'test'" },
     { name = "pylock-attestations", extras = ["doc", "lint", "test"], marker = "extra == 'dev'" },
