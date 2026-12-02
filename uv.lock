@@ -996,7 +996,7 @@ requires-dist = [
     { name = "build", marker = "extra == 'dev'" },
     { name = "coverage", extras = ["toml"], marker = "extra == 'test'" },
     { name = "interrogate", marker = "extra == 'lint'" },
-    { name = "packaging", specifier = ">=26.0" },
+    { name = "packaging", specifier = ">=26.1" },
     { name = "pdoc", marker = "extra == 'doc'" },
     { name = "pretend", marker = "extra == 'test'" },
     { name = "pylock-attestations", extras = ["doc", "lint", "test"], marker = "extra == 'dev'" },
