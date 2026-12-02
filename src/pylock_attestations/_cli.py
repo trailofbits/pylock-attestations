@@ -81,7 +81,9 @@ def _get_attestation_identities(package: pylock.Package) -> Sequence[Mapping[str
             for attestation in bundle.attestations:
                 attestation.verify(bundle.publisher, Distribution(name=filename, digest=digest))
 
-    return [bundle.publisher.dict(exclude_none=True) for bundle in provenance.attestation_bundles]
+    return [
+        bundle.publisher.model_dump(exclude_none=True) for bundle in provenance.attestation_bundles
+    ]
 
 
 def _update_pylock_file(input_file: Path, output_file: Path) -> None:
